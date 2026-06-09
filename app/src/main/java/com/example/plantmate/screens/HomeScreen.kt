@@ -8,29 +8,38 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.plantmate.R
-import androidx.compose.foundation.Image
 import androidx.navigation.NavController
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.clickable
 import com.example.plantmate.viewmodel.PlantViewModel
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import coil.compose.AsyncImage
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.draw.clip
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+// Design tokens
+private val BgPage        = Color(0xFFF7F5F0)
+private val BgCard        = Color.White
+private val BgNavBar      = Color(0xFF3B3830)   // lighter than before — warm dark olive
+private val BgNavActive   = Color(0xFF4A6741)
+private val TextPrimary   = Color(0xFF2C2A25)
+private val TextMuted     = Color(0xFF8C8880)
+private val TextNavActive = Color(0xFFA8C8A0)
+private val TextNavIdle   = Color(0xFFABA9A3)   // lighter so it's legible on the new bar
 
 @Composable
 fun HomeScreen(
@@ -38,32 +47,63 @@ fun HomeScreen(
     plantViewModel: PlantViewModel
 ) {
     val plants by plantViewModel.plants.collectAsState(initial = emptyList())
+
+    // Sort state: false = A→Z, true = Z→A (swap for your own sort logic)
+    var sortAscending by remember { mutableStateOf(true) }
+    val sortedPlants = if (sortAscending) plants.sortedBy { it.name }
+    else plants.sortedByDescending { it.name }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFFDFDF8))
-            .padding(20.dp)
+            .background(BgPage)
+            .padding(top = 36.dp)   // more breathing room at top
     ) {
-        TopBar(navController)
+        TopBar(onSearchClick = { navController.navigate("search") })
 
-        Spacer(modifier = Modifier.height(28.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Section label row
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "YOUR PLANTS (${plants.size})",
+                color = TextMuted,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 1.5.sp
+            )
+            Text(
+                text = if (sortAscending) "Sort A→Z ↕" else "Sort Z→A ↕",
+                color = TextPrimary,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.clickable { sortAscending = !sortAscending }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
 
         LazyColumn(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(bottom = 8.dp)
         ) {
-            items(plants) { plant ->
+            items(sortedPlants) { plant ->
                 PlantCard(
                     imageUrl = plant.imageUrl,
                     name = plant.name,
                     statusColor = getStatusColor(plant.status),
-                    onInfoClick = {
-                        navController.navigate("plant/${plant.id}/care")
-                    }
+                    onInfoClick = { navController.navigate("plant/${plant.id}/care") }
                 )
-
-                Spacer(modifier = Modifier.height(18.dp))
             }
         }
 
@@ -72,35 +112,49 @@ fun HomeScreen(
 }
 
 @Composable
-fun TopBar(navController: NavController) {
+fun TopBar(onSearchClick: () -> Unit) {
+    val dateLabel = try {
+        LocalDate.now().format(
+            DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.getDefault())
+        )
+    } catch (e: Exception) { "" }
+
     Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        IconButton(onClick = { navController.navigate("settings") }) {
-            Icon(
-                imageVector = Icons.Default.Settings,
-                contentDescription = "Settings",
-                tint = Color(0xFF1F3D24),
-                modifier = Modifier.size(34.dp)
+        Column {
+            Text(
+                text = dateLabel.uppercase(),
+                color = TextMuted,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
+                letterSpacing = 1.2.sp
+            )
+            Text(
+                text = "My Garden",
+                color = TextPrimary,
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.5).sp
             )
         }
 
-        Text(
-            text = "YOUR GARDEN",
-            modifier = Modifier.weight(1f),
-            color = Color(0xFF1F3D24),
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 3.sp
-        )
-
-        IconButton(onClick = { navController.navigate("home") }) {
+        Box(
+            modifier = Modifier
+                .size(42.dp)
+                .background(BgNavBar, CircleShape)
+                .clickable { onSearchClick() },
+            contentAlignment = Alignment.Center
+        ) {
             Icon(
-                imageVector = Icons.Default.Home,
-                contentDescription = "Home",
-                tint = Color(0xFF2F7D46),
-                modifier = Modifier.size(38.dp)
+                imageVector = Icons.Default.Search,
+                contentDescription = "Search",
+                tint = BgPage,
+                modifier = Modifier.size(20.dp)
             )
         }
     }
@@ -119,9 +173,7 @@ fun PlantCard(
             .height(115.dp)
             .shadow(3.dp, RoundedCornerShape(18.dp)),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = Color.White
-        )
+        colors = CardDefaults.cardColors(containerColor = BgCard)
     ) {
         Row(
             modifier = Modifier
@@ -139,40 +191,31 @@ fun PlantCard(
                 modifier = Modifier
                     .size(64.dp)
                     .clip(RoundedCornerShape(18.dp))
-                    .border(
-                        2.dp,
-                        Color(0xFFDCEFD8),
-                        RoundedCornerShape(18.dp)
-                    )
+                    .border(2.dp, Color(0xFFDCEFD8), RoundedCornerShape(18.dp))
             )
-
 
             Spacer(modifier = Modifier.width(24.dp))
 
             Text(
                 text = name,
                 modifier = Modifier.weight(1f),
-                color = Color(0xFF1F3D24),
+                color = TextPrimary,
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold
             )
 
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
                         .size(24.dp)
                         .background(statusColor, CircleShape)
                 )
-
                 Spacer(modifier = Modifier.width(10.dp))
-
                 IconButton(onClick = onInfoClick) {
                     Icon(
                         imageVector = Icons.Default.Info,
                         contentDescription = "Plant information",
-                        tint = Color(0xFF1F3D24),
+                        tint = BgNavBar,
                         modifier = Modifier.size(30.dp)
                     )
                 }
@@ -186,84 +229,75 @@ fun BottomActions(navController: NavController) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 20.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.Bottom
+            .padding(horizontal = 16.dp, vertical = 20.dp)
+            .background(BgNavBar, RoundedCornerShape(22.dp))
+            .padding(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        ActionButton(
+        NavBarButton(
             icon = Icons.Default.Add,
-            title = "ADD PLANT",
-            subtitle = null,
+            label = "ADD PLANT",
+            active = true,
+            modifier = Modifier.weight(1f),
             onClick = { navController.navigate("add_plant") }
         )
-
-        ActionButton(
+        NavBarButton(
             icon = Icons.Default.ShoppingCart,
-            title = "STORE ASSISTANT",
-            subtitle = null,
+            label = "STORE ASSISTANT",
+            active = false,
+            modifier = Modifier.weight(1f),
             onClick = { navController.navigate("store_assistant") }
+        )
+        NavBarButton(
+            icon = Icons.Default.Settings,
+            label = "SETTINGS",
+            active = false,
+            modifier = Modifier.weight(1f),
+            onClick = { navController.navigate("settings") }
         )
     }
 }
 
 @Composable
-fun ActionButton(
+fun NavBarButton(
     icon: ImageVector,
-    title: String,
-    subtitle: String?,
+    label: String,
+    active: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
+    val bgColor    = if (active) BgNavActive else Color.Transparent
+    val iconColor  = if (active) TextNavActive else TextNavIdle
+    val labelColor = if (active) TextNavActive else TextNavIdle
+
     Column(
-        modifier = Modifier.clickable { onClick() },
-        horizontalAlignment = Alignment.CenterHorizontally
+        modifier = modifier
+            .background(bgColor, RoundedCornerShape(16.dp))
+            .clickable { onClick() }
+            .padding(vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
-        Box(
-            modifier = Modifier
-                .size(76.dp)
-                .background(Color(0xFFF1F6EA), RoundedCornerShape(14.dp))
-                .border(1.dp, Color(0xFFD5DDCC), RoundedCornerShape(14.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = title,
-                tint = Color(0xFF1F3D24),
-                modifier = Modifier.size(44.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        Text(
-            text = title,
-            color = Color(0xFF1F3D24),
-            fontSize = 16.sp,
-            fontWeight = FontWeight.Bold
+        Icon(
+            imageVector = icon,
+            contentDescription = label,
+            tint = iconColor,
+            modifier = Modifier.size(24.dp)   // was 20.dp
         )
-
-        if (subtitle != null) {
-            Text(
-                text = subtitle,
-                color = Color(0xFF6A7566),
-                fontSize = 12.sp,
-                lineHeight = 15.sp
-            )
-        }
+        Text(
+            text = label,
+            color = labelColor,
+            fontSize = 10.sp,                  // was 9.sp
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.4.sp
+        )
     }
 }
-
-//fun getPlantDrawable(imageName: String): Int {
-//    return when (imageName) {
-//        "rubber_plant" -> R.drawable.rubber_plant
-//        "alocasia" -> R.drawable.alocasia
-//        else -> R.drawable.alocasia
-//    }
-//}
 
 fun getStatusColor(status: String): Color {
     return when (status) {
         "warning" -> Color(0xFFFFD43B)
-        "ok" -> Color(0xFF9AC8A0)
-        else -> Color(0xFF9AC8A0)
+        "ok"      -> Color(0xFF9AC8A0)
+        else      -> Color(0xFF9AC8A0)
     }
 }

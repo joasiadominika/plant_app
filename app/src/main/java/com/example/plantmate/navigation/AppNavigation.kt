@@ -12,6 +12,7 @@ import com.example.plantmate.viewmodel.PlantViewModel
 import com.example.plantmate.screens.AddPlantScreen
 import com.example.plantmate.screens.StoreAssistantScreen
 import com.example.plantmate.screens.SettingsScreen
+import com.example.plantmate.screens.SearchScreen
 
 @Composable
 fun AppNavigation(plantViewModel: PlantViewModel) {
@@ -51,6 +52,10 @@ fun AppNavigation(plantViewModel: PlantViewModel) {
 
         composable("health_assistant") {
             PlaceholderScreen("Health assistant")
+        }
+
+        composable("search") {
+            SearchScreen(navController = navController, plantViewModel = plantViewModel)
         }
     }
 }
