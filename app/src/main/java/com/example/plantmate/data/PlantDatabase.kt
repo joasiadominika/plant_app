@@ -1,0 +1,37 @@
+package com.example.plantmate.data
+
+import android.content.Context
+import androidx.room.Database
+import androidx.room.Room
+import androidx.room.RoomDatabase
+
+@Database(
+    entities = [Plant::class, RoomSettings::class, PlantTask::class],
+    version = 3
+)
+abstract class PlantDatabase : RoomDatabase() {
+
+    abstract fun plantDao(): PlantDao
+    abstract fun roomSettingsDao(): RoomSettingsDao
+    abstract fun plantTaskDao(): PlantTaskDao
+
+    companion object {
+        @Volatile
+        private var INSTANCE: PlantDatabase? = null
+
+        fun getDatabase(context: Context): PlantDatabase {
+            return INSTANCE ?: synchronized(this) {
+                val instance = Room.databaseBuilder(
+                    context.applicationContext,
+                    PlantDatabase::class.java,
+                    "plant_database"
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
+
+                INSTANCE = instance
+                instance
+            }
+        }
+    }
+}

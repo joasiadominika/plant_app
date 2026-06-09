@@ -1,0 +1,45 @@
+[
+  {
+    "id": 2976,
+    "searched_name": "Fittonia",
+    "common_name": "Nerve Plant",
+    "scientific_name": [
+      "Fittonia albivenis (Argyroneura Group)"
+    ],
+    "image_url": "https://s3.us-central-1.wasabisys.com/perenual/species_image/2976_fittonia_albivenis_argyroneura_group/regular/31305214210_9ba80cb730_b.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=0MPGHU7CIPXNPMVWMXUW%2F20260609%2Fus-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260609T133347Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=2b657132bdf86132d3cb1367f67161a4a74a6be885dcd892f5721373c0485201",
+    "sunlight": [
+      "part shade",
+      "part sun/part shade"
+    ],
+    "watering": "Average",
+    "care_level": "Moderate",
+    "description": "The Nerve Plant is an amazing addition to any home or garden. With leaves ranging from lime green to deep burgundy, it's sure to create a bold and beautiful display. Its captivating foliage is rounded off with white veins running throughout, giving the plant its unique and stunning 'nerve-like' appearance. This easy to care for plant thrives in medium indirect light and partial shade, making it a great choice for brightening up shaded areas. Water the soil whenever it begins to dry out, and your Nerve plant will stay healthy and happy.",
+    "care_guide": [
+      {
+        "id": 750,
+        "species_id": 2976,
+        "common_name": "Nerve Plant",
+        "scientific_name": [
+          "Fittonia albivenis (Argyroneura Group)"
+        ],
+        "section": [
+          {
+            "id": 2256,
+            "type": "pruning",
+            "description": "Nerve Plant (Fittonia albivenis - Argyroneura Group) should be pruned carefully and only when absolutely necessary. Pruning should be done in the spring or early summer when new growth begins. Make sure to remove any dead or wilting foliage or stems so the new growth has plenty of room to flourish. It is also important to prune away any crossing or overcrowded stems and branches. Once finished, the plant should be lightly watered to encourage the new growth."
+          },
+          {
+            "id": 2249,
+            "type": "sunlight",
+            "description": "Nerve plants (Fittonia albivenis (Argyroneura Group)) prefer bright, indirect sunlight. These plants should be placed in a location that receives dappled or partial sunlight through a sheer curtain for most of the day. Too much direct light can cause the foliage to fade and become bleached. Those grown in areas with too little light may be unlikely to flower. Nerve plants should be given at least 6 to 8 hours of good, indirect sunlight each day."
+          },
+          {
+            "id": 2242,
+            "type": "watering",
+            "description": "Nerve Plant (Fittonia albivenis (Argyroneura Group))does best with regular watering. It should be watered every 4-7 days. During warm months, the soil should be kept slightly moist. In cooler months, watering can be reduced to every 7 to 10 days or when the soil becomes slightly dry at the top. It is important to water around the base of the plant rather than overhead, as it may cause the leaves to rot."
+          }
+        ]
+      }
+    ]
+  }
+]
