@@ -10,7 +10,7 @@ interface PlantDao {
     fun getAllPlants(): Flow<List<Plant>>
 
     @Insert
-    suspend fun insertPlant(plant: Plant)
+    suspend fun insertPlant(plant: Plant): Long
 
     @Delete
     suspend fun deletePlant(plant: Plant)

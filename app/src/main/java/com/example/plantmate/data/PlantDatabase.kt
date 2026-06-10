@@ -7,8 +7,8 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 
 @Database(
-    entities = [Plant::class, RoomSettings::class, PlantTask::class],
-    version = 4
+    entities = [Plant::class, RoomSettings::class, PlantTask::class, PlantCareTask::class],
+    version = 5
 )
 @TypeConverters(Converters::class)
 abstract class PlantDatabase : RoomDatabase() {
@@ -16,6 +16,7 @@ abstract class PlantDatabase : RoomDatabase() {
     abstract fun plantDao(): PlantDao
     abstract fun roomSettingsDao(): RoomSettingsDao
     abstract fun plantTaskDao(): PlantTaskDao
+    abstract fun plantCareTaskDao(): PlantCareTaskDao
 
     companion object {
         @Volatile

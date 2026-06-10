@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import com.example.plantmate.data.PlantCareTask
 
 private val BgPage = Color(0xFFF7F5F0)
 private val BgCard = Color.White
@@ -127,6 +128,15 @@ fun PlantInfoScreen(
                     .align(Alignment.CenterHorizontally)
                     .clip(RoundedCornerShape(28.dp))
                     .border(3.dp, Color(0xFFDCEFD8), RoundedCornerShape(28.dp))
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Box(
+                modifier = Modifier
+                    .size(28.dp)
+                    .align(Alignment.CenterHorizontally)
+                    .background(statusColor, CircleShape)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
@@ -410,12 +420,27 @@ fun PlantCareContent(
         .getTasksForPlant(plantId)
         .collectAsState(initial = emptyList())
 
+    val careTasks by plantViewModel
+        .getCareTasksForPlant(plantId)
+        .collectAsState(initial = emptyList())
+
     var newTask by remember { mutableStateOf("") }
 
     if (plant == null) {
         Text("Plant not found")
         return
     }
+
+    careTasks.forEach { task ->
+        CareActionCard(
+            task = task,
+            onDone = {
+                plantViewModel.markCareTaskDone(task)
+            }
+        )
+    }
+
+    Spacer(modifier = Modifier.height(12.dp))
 
     Text(
         text = "MY TASKS:",
@@ -559,6 +584,90 @@ fun PlantCareContent(
         }
     }
 
+}
+
+@Composable
+fun CareActionCard(
+    task: PlantCareTask,
+    onDone: () -> Unit
+) {
+    val today = LocalDate.now()
+
+    val lastDone = task.lastDoneDate
+        ?.let { LocalDate.parse(it) }
+        ?: today
+
+    val nextDate = lastDone.plusDays(task.intervalDays.toLong())
+    val daysLeft = java.time.temporal.ChronoUnit.DAYS.between(today, nextDate)
+
+    val timeText = when {
+        daysLeft <= 0 -> "Today"
+        daysLeft == 1L -> "1 day"
+        else -> "$daysLeft days"
+    }
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 7.dp),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = when (task.careType) {
+                    "watering" -> Icons.Default.WaterDrop
+                    "pruning" -> Icons.Default.ContentCut
+                    else -> Icons.Default.Spa
+                },
+                contentDescription = null,
+                tint = Color(0xFF2F7D46),
+                modifier = Modifier.size(30.dp)
+            )
+
+            Spacer(modifier = Modifier.width(14.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = task.title,
+                    color = Color(0xFF1F3D24),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Text(
+                    text = "Time: $timeText",
+                    color = Color(0xFF2F7D46),
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+
+                if (!task.instruction.isNullOrBlank()) {
+                    Text(
+                        text = task.instruction,
+                        color = Color(0xFF6A7566),
+                        fontSize = 13.sp
+                    )
+                }
+            }
+
+            Button(
+                onClick = onDone,
+                shape = RoundedCornerShape(50),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = Color(0xFF1F3D24),
+                    contentColor = Color.White
+                )
+            ) {
+                Text("Done")
+            }
+        }
+    }
 }
 
 @Composable

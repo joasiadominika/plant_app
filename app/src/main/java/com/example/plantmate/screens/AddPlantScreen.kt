@@ -171,7 +171,7 @@ fun AddPlantScreen(
                         pruning = pruning,
                         sunlightInfo = sunlightInfo,
                         wateringInfo = wateringInfo,
-                        care_instructions = plantToSave.care_instructions
+                        careInstructions = plantToSave.care_instructions
                     )
 
                     navController.navigate("home")

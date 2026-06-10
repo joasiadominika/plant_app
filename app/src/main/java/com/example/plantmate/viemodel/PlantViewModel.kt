@@ -10,10 +10,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import com.example.plantmate.data.RoomSettings
 import com.example.plantmate.data.PlantTask
+import com.example.plantmate.data.PlantCareTask
 
 class PlantViewModel(application: Application) : AndroidViewModel(application) {
 
     private val dao = PlantDatabase.getDatabase(application).plantDao()
+    private val careTaskDao = PlantDatabase.getDatabase(application).plantCareTaskDao()
 
     val plants: Flow<List<Plant>> = dao.getAllPlants()
 
@@ -26,10 +28,10 @@ class PlantViewModel(application: Application) : AndroidViewModel(application) {
         pruning: String?,
         sunlightInfo: String?,
         wateringInfo: String?,
-        care_instructions: CareInstructions?
+        careInstructions: CareInstructions?
     ) {
         viewModelScope.launch {
-            dao.insertPlant(
+            val newPlantId = dao.insertPlant(
                 Plant(
                     name = name,
                     imageUrl = imageUrl,
@@ -39,9 +41,33 @@ class PlantViewModel(application: Application) : AndroidViewModel(application) {
                     pruning = pruning,
                     sunlightInfo = sunlightInfo,
                     wateringInfo = wateringInfo,
-                    careInstructions = care_instructions
+                    careInstructions = careInstructions
                 )
-            )
+            ).toInt()
+
+            careInstructions?.watering?.interval_days?.let { interval ->
+                careTaskDao.insertCareTask(
+                    PlantCareTask(
+                        plantId = newPlantId,
+                        careType = "watering",
+                        title = "Water plant",
+                        instruction = careInstructions.watering.instruction,
+                        intervalDays = interval
+                    )
+                )
+            }
+
+            careInstructions?.pruning?.interval_days?.let { interval ->
+                careTaskDao.insertCareTask(
+                    PlantCareTask(
+                        plantId = newPlantId,
+                        careType = "pruning",
+                        title = "Prune plant",
+                        instruction = careInstructions.pruning.instruction,
+                        intervalDays = interval
+                    )
+                )
+            }
         }
     }
 
@@ -70,6 +96,19 @@ class PlantViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             taskDao.updateTask(
                 task.copy(isDone = isDone)
+            )
+        }
+    }
+
+    fun getCareTasksForPlant(plantId: Int) =
+        careTaskDao.getCareTasksForPlant(plantId)
+
+    fun markCareTaskDone(task: PlantCareTask) {
+        viewModelScope.launch {
+            careTaskDao.updateCareTask(
+                task.copy(
+                    lastDoneDate = java.time.LocalDate.now().toString()
+                )
             )
         }
     }
