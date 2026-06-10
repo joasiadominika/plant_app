@@ -13,6 +13,9 @@ import com.example.plantmate.screens.AddPlantScreen
 import com.example.plantmate.screens.StoreAssistantScreen
 import com.example.plantmate.screens.SettingsScreen
 import com.example.plantmate.screens.SearchScreen
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import com.example.plantmate.screens.HealthAssistantScreen
 
 @Composable
 fun AppNavigation(plantViewModel: PlantViewModel) {
@@ -46,24 +49,45 @@ fun AppNavigation(plantViewModel: PlantViewModel) {
             AddPlantScreen(navController, plantViewModel)
         }
 
-        composable("store_assistant") {
-            StoreAssistantScreen(navController, plantViewModel)
+        composable(
+            route = "store_assistant?returnPlantId={returnPlantId}",
+            arguments = listOf(
+                navArgument("returnPlantId") {
+                    type = NavType.IntType
+                    defaultValue = -1
+                }
+            )
+        ) { backStackEntry ->
+            val returnPlantId = backStackEntry.arguments?.getInt("returnPlantId")
+
+            StoreAssistantScreen(
+                navController = navController,
+                plantViewModel = plantViewModel,
+                returnPlantId = returnPlantId?.takeIf { it != -1 }
+            )
         }
 
-        composable("health_assistant") {
-            PlaceholderScreen("Health assistant")
+        composable(
+            route = "health_assistant?returnPlantId={returnPlantId}",
+            arguments = listOf(
+                navArgument("returnPlantId") {
+                    type = NavType.IntType
+                    defaultValue = -1
+                }
+            )
+        ) { backStackEntry ->
+            val returnPlantId = backStackEntry.arguments
+                ?.getInt("returnPlantId")
+                ?.takeIf { it != -1 }
+
+            HealthAssistantScreen(
+                navController = navController,
+                returnPlantId = returnPlantId
+            )
         }
 
         composable("search") {
             SearchScreen(navController = navController, plantViewModel = plantViewModel)
         }
     }
-}
-
-@Composable
-fun PlaceholderScreen(title: String) {
-    Text(
-        text = title,
-        fontSize = 32.sp
-    )
 }

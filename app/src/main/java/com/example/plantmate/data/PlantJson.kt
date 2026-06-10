@@ -10,7 +10,8 @@ data class PlantJson(
     val watering: String?,
     val care_level: String?,
     val description: String?,
-    val care_guide: List<CareGuideJson>?
+    val care_guide: List<CareGuideJson>?,
+    val care_instructions: CareInstructions?
 )
 
 data class CareGuideJson(

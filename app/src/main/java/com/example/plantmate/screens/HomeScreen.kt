@@ -194,14 +194,17 @@ fun PlantCard(
                     .border(2.dp, Color(0xFFDCEFD8), RoundedCornerShape(18.dp))
             )
 
-            Spacer(modifier = Modifier.width(24.dp))
+            Spacer(modifier = Modifier.width(15.dp))
 
             Text(
-                text = name,
+                text = name.split(" ").joinToString(" ") { word ->
+                    word.replaceFirstChar { it.uppercase() }
+                },
                 modifier = Modifier.weight(1f),
                 color = TextPrimary,
                 fontSize = 22.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                lineHeight = 26.sp
             )
 
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -210,7 +213,7 @@ fun PlantCard(
                         .size(24.dp)
                         .background(statusColor, CircleShape)
                 )
-                Spacer(modifier = Modifier.width(10.dp))
+//                Spacer(modifier = Modifier.width(5.dp))
                 IconButton(onClick = onInfoClick) {
                     Icon(
                         imageVector = Icons.Default.Info,

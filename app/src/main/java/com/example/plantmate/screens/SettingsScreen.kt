@@ -21,6 +21,16 @@ import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.filled.DeviceThermostat
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.clickable
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+private val BgPage = Color(0xFFF7F5F0)
+private val BgNavBar = Color(0xFF3B3830)
+private val TextPrimary = Color(0xFF2C2A25)
+private val TextMuted = Color(0xFF8C8880)
 
 @Composable
 fun SettingsScreen(
@@ -44,57 +54,34 @@ fun SettingsScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFFDFDF8))
-            .padding(20.dp),
+            .background(BgPage)
+            .padding(top = 36.dp),
+        contentPadding = PaddingValues(
+            start = 16.dp,
+            end = 16.dp,
+            bottom = 24.dp
+        ),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Settings,
-                    contentDescription = null,
-                    tint = Color(0xFF1F3D24),
-                    modifier = Modifier.size(34.dp)
-                )
-
-                Spacer(modifier = Modifier.width(12.dp))
-
-                Text(
-                    text = "SETTINGS",
-                    modifier = Modifier.weight(1f),
-                    color = Color(0xFF1F3D24),
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 2.sp
-                )
-
-                IconButton(onClick = { navController.navigate("home") }) {
-                    Icon(
-                        imageVector = Icons.Default.Home,
-                        contentDescription = "Home",
-                        tint = Color(0xFF2F7D46),
-                        modifier = Modifier.size(36.dp)
-                    )
-                }
-            }
+            SettingsTopBar(
+                onHomeClick = { navController.navigate("home") }
+            )
         }
 
         item {
             Text(
                 text = "YOUR ROOM",
-                color = Color(0xFF1F3D24),
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                letterSpacing = 1.sp
+                color = TextPrimary,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 1.5.sp
             )
 
             Text(
                 text = "saved room conditions",
-                color = Color(0xFF5F665C),
-                fontSize = 16.sp
+                color = TextMuted,
+                fontSize = 13.sp
             )
         }
 
@@ -152,8 +139,8 @@ fun SettingsScreen(
                     .height(54.dp),
                 shape = RoundedCornerShape(18.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = Color(0xFF2F7D46),
-                    contentColor = Color.White
+                    containerColor = BgNavBar,
+                    contentColor = BgPage
                 )
             ) {
                 Text(
@@ -163,6 +150,58 @@ fun SettingsScreen(
                     letterSpacing = 1.sp
                 )
             }
+        }
+    }
+}
+
+@Composable
+fun SettingsTopBar(
+    onHomeClick: () -> Unit
+) {
+    val dateLabel = try {
+        LocalDate.now().format(
+            DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.getDefault())
+        )
+    } catch (e: Exception) { "" }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column {
+            Text(
+                text = dateLabel.uppercase(),
+                color = TextMuted,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
+                letterSpacing = 1.2.sp
+            )
+
+            Text(
+                text = "Settings",
+                color = TextPrimary,
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.5).sp
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .size(42.dp)
+                .background(BgNavBar, CircleShape)
+                .clickable { onHomeClick() },
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                imageVector = Icons.Default.Home,
+                contentDescription = "Home",
+                tint = BgPage,
+                modifier = Modifier.size(22.dp)
+            )
         }
     }
 }

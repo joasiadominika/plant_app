@@ -1,5 +1,395 @@
 [
   {
+    "id": 1469,
+    "searched_name": "Snake Plant",
+    "common_name": "rattlesnake plant",
+    "scientific_name": [
+      "Calathea lancifolia",
+      "Goeppertia insignis"
+    ],
+    "image_url": "https://s3.us-central-1.wasabisys.com/perenual/species_image/1469_calathea_lancifolia/regular/3676781257_2e8730f471_b.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=0MPGHU7CIPXNPMVWMXUW%2F20260610%2Fus-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T083817Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=2dd1d300276e5f2a35785e71a5a6214d19a7686c1fd89cfc1af9a23c16b467a6",
+    "sunlight": [
+      "part shade",
+      "part sun/part shade"
+    ],
+    "watering": "Average",
+    "care_level": "Medium",
+    "description": "Calathea lancifolia, commonly known as rattlesnake plant, is an amazing houseplant that has extra-ordinary foliage. The leaves are long, narrow and wavy, like snakeskin, and have alternating white and dark green stripes. When its leaves move, the leaves gently shake which earns it its name! Rattlesnake plants are unique and hardy plants that require medium light and moist but well-drained soil. They are also non-toxic and easy to care for which make them a great houseplant for any environment. The wavy foliage will add beauty and movement to any room, making rattlesnake plants a great choice for any gardener.",
+    "care_guide": [
+      {
+        "id": 671,
+        "species_id": 1469,
+        "common_name": "rattlesnake plant",
+        "scientific_name": [
+          "Calathea lancifolia"
+        ],
+        "section": [
+          {
+            "id": 2024,
+            "type": "pruning",
+            "description": "Generally, this species of plant should not be pruned too often or heavily. Pruning should be done sparingly, and only to remove dead, damaged, or overcrowded parts. Pruning should be done before the plant has a chance to flower. If done during the growing season, pruning should be done in the spring or early summer as buds begin to form. In the autumn, anytime before the end of October is a good time to prune for shape or size.\n\n"
+          },
+          {
+            "id": 2017,
+            "type": "sunlight",
+            "description": "Rattlesnake plant (Calathea lancifolia) does best in bright, indirect sunlight. A good rule of thumb is to provide up to 4 hours of sunlight per day - ideally in the morning or late afternoon when sun intensity is lower. With more than 4 hours of direct sun per day, the leaves may suffer from too much direct sun and scorch. Keep the rattlesnake plant in a spot where the sun is shaded by something like a fence, tree, or other structure as the direct hot sun for more than 4 hours can cause damage."
+          },
+          {
+            "id": 2013,
+            "type": "watering",
+            "description": "Rattlesnake plant (Calathea lancifolia) prefers moist but not soggy soil. Water your plant every 1-2 weeks, allowing the top inch of soil to dry out before watering again. During the summer months, the rattlesnake plant should be watered more regularly to ensure the soil stays moist. In winter, water less often and allow the top of the soil to dry out before watering again."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2773,
+    "searched_name": "Pothos",
+    "common_name": "golden pothos",
+    "scientific_name": [
+      "Epipremnum aureum"
+    ],
+    "image_url": "https://s3.us-central-1.wasabisys.com/perenual/species_image/2773_epipremnum_aureum/regular/2560px-Epipremnum_aureum_31082012.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=0MPGHU7CIPXNPMVWMXUW%2F20260610%2Fus-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T083822Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=5b8dc93a6b17367fe522b47a8954401f8c2e42351ed25db22fae9b6b5ecc082e",
+    "sunlight": [
+      "part sun/part shade"
+    ],
+    "watering": "Average",
+    "care_level": null,
+    "description": "Golden Pothos, also known as Epipremnum aureum, is an amazing, easy-care houseplant that is both aesthetically pleasing and resilient. The attractive variegated leaves of the plant grow rapidly and are easy to care for, making it a popular choice for beginners. Its glossy leaves drape gracefully in looping trails making it perfect for hanging baskets, wall mount containers, and table displays. The plant is also known to reduce various volatile organic compounds (VOCs) in the air that can be toxic, and can also help reduce snoring in bedrooms. Its natural resilience and ease of care makes the Golden Pothos a great choice for any plant lover, from beginner to advanced!",
+    "care_guide": [
+      {
+        "id": 37,
+        "species_id": 2773,
+        "common_name": "golden pothos",
+        "scientific_name": [
+          "Epipremnum aureum"
+        ],
+        "section": [
+          {
+            "id": 120,
+            "type": "pruning",
+            "description": "Golden pothos (Epipremnum aureum) prefer little pruning and should only be pruned if parts of the plant are overly long or overgrown. The best time to prune golden pothos is in the spring. Pruning can be done in 2 ways. First, gently pinch off the end of the tips of the stems. This will help to promote bushiness and encourage the plant to branch out. Second, prune off any dead or damaged stems. Only remove a small amount of the stems at a time, since drastic pruning can shock the plant and slow down growth. Pruning should be kept to a minimum so that the plant can stay healthy and lush."
+          },
+          {
+            "id": 119,
+            "type": "sunlight",
+            "description": "The golden pothos plant, also called Epipremnum aureum, is an evergreen vine that requires medium light, which means it needs to receive a few hours of direct sunlight each day. The golden pothos prefers its light to be indirect and bright. This can be achieved by providing the plant with early morning sunlight, which is the best source of light that maintains a healthy plant. When providing direct sun, the recommended amount of time should not exceed 4 to 5 hours of direct sunlight per day.\n\nToo much direct sunlight can scorch the delicate leaves, so it is important to find the right balance of light for the golden pothos."
+          },
+          {
+            "id": 118,
+            "type": "watering",
+            "description": "Golden Pothos plants should be watered when the top inch of soil feels dry to the touch. Depending on the temperature and light of the location where the pothos is placed, it should be watered anywhere from once every 5-7 days to once a week. A general rule of thumb is to give it a good, deep watering, allowing all the excess water to freely drain out the bottom of the pot. Allow the soil to dry out partially between waterings. Too much water can cause the roots of the plant to rot, while too little water can cause the foliage to turn brown."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 1846,
+    "searched_name": "Spider Plant",
+    "common_name": "spider plant",
+    "scientific_name": [
+      "Chlorophytum 'Bonnie'"
+    ],
+    "image_url": "https://s3.us-central-1.wasabisys.com/perenual/species_image/1846_chlorophytum_bonnie/regular/Chlorophytum_comosum_Variegatum_1zz.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=0MPGHU7CIPXNPMVWMXUW%2F20260610%2Fus-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T083841Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=588ed6bd87fe5a633a701666382b244e9a28d889ec8e50a1d57ade80e6f149c3",
+    "sunlight": [
+      "part shade",
+      "filtered shade"
+    ],
+    "watering": "Average",
+    "care_level": "Easy",
+    "description": "Spider Plant (Chlorophytum 'Bonnie') is an amazingly versatile and low-maintenance houseplant. It tolerate low to bright indirect light and almost any type of soil. Its unusual growth pattern resembles a spider or a rosette of strap-like foliage that fans out from a central stem. Its white, red-tipped flowers will appear in time. It is a perfect beginner's houseplant as its easy to grow and propagate, requires minimal care, and can survive in many different environments. It can even be grown outdoors in zones 11 and 12! All in all, Spider Plant is a delightful and long-lasting addition to any home garden.",
+    "care_guide": [
+      {
+        "id": 36,
+        "species_id": 1846,
+        "common_name": "spider plant",
+        "scientific_name": [
+          "Chlorophytum 'Bonnie'"
+        ],
+        "section": [
+          {
+            "id": 117,
+            "type": "pruning",
+            "description": "Before you start pruning, be sure to equip yourself with the appropriate tools for the job, such as a pair of garden shears or scissors. Remember to always sterilize your tools with isopropyl alcohol to avoid spreading any diseases.\n\nSpider Plant Chlorophytum 'Bonnie' should be pruned once a year in late spring or early summer. Pruning should be light, removing any yellowed or damaged leaves, as well as any long stems that are beginning to droop. It's also a good idea to trim back any long or straggly stems that are not producing any leaves or flowers. Pruning should be done before the plant starts to flower for the year, as this will give the plant enough time to form new growth before the next flowering season."
+          },
+          {
+            "id": 116,
+            "type": "sunlight",
+            "description": "Spider plants (Chlorophytum 'Bonnie') prefer bright, indirect light, meaning that they should receive 4 to 6 hours of bright light from a south-facing window each day, preferably in the morning. If you're growing your spider plant indoors, you may also want to use artificial light to supplement the natural light available. Spider plants can tolerate low levels of light for short periods of time and even thrive partially in the shade, but excessive shade (less than 4 hours of sunlight) and direct sunlight can eventually cause yellowing of the leaves. Keep the spider plant out of direct, afternoon sunlight."
+          },
+          {
+            "id": 115,
+            "type": "watering",
+            "description": "Watering is best done when the topsoil is starting to feel dry to the touch. Spider Plant Chlorophytum 'Bonnie' should be watered when the soil begins to feel dry. This plant prefers to stay on the dry side, so be sure to not over-water it. Aim to water it once a week in the summer and once every two weeks during the winter."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2961,
+    "searched_name": "Rubber Plant",
+    "common_name": "Indian rubberplant",
+    "scientific_name": [
+      "Ficus elastica"
+    ],
+    "image_url": "https://s3.us-central-1.wasabisys.com/perenual/species_image/2961_ficus_elastica/regular/533092219_8da73ba0d2_b.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=0MPGHU7CIPXNPMVWMXUW%2F20260610%2Fus-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T083846Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=2fb8196e85c139e8bdf3b6ab3529ec78f0021d4593f35538e92dba636e463a46",
+    "sunlight": [
+      "full sun",
+      "part sun/part shade"
+    ],
+    "watering": "Average",
+    "care_level": "Medium",
+    "description": "The Indian Rubberplant, or Ficus elastica, is an amazing species for houseplant lovers looking for a dramatic statement piece. It has glossy, broad leaves with a deep green hue, and its dramatic size and shape make it an eye-catching addition to any room. Its air-purifying properties also make it a great addition to a plant-filled home. Its tolerance for lower light and easier maintenance make it an ideal choice for those new to houseplants. With proper care, its large leaves can reach a width of up to 12 inches, adding a truly statement piece to any room.",
+    "care_guide": [
+      {
+        "id": 747,
+        "species_id": 2961,
+        "common_name": "Indian rubberplant",
+        "scientific_name": [
+          "Ficus elastica"
+        ],
+        "section": [
+          {
+            "id": 2253,
+            "type": "pruning",
+            "description": "Pruning an Indian rubberplant should be done about once a year, in late winter or early spring. The plant should be pruned to keep it in shape and size. Pruning can also be done to enhance the growth of new leaves or to remove lower branches that have grown too long. When pruning, remove no more than 1/3 of the total foliage. Be aware of where the cuts are made to avoid harming vital parts of the plant. Make sure to use sharp, clean scissors or garden shears."
+          },
+          {
+            "id": 2246,
+            "type": "sunlight",
+            "description": "Indian rubberplants, also known as Ficus elastica, thrive best in bright light, such as near a window that receives several hours of direct sunlight a day. To provide your plant with optimal levels of sunlight, try to keep its leaves in the sun for 12 to 16 hours a day. If you live in an area with plenty of bright, direct sunlight, you may want to place the plant outdoors for a few hours each day during the warmer months. During winter when sunlight levels are lower, you may consider investing in a supplemental light source such as a high-Wattage LED grow light to provide the necessary light for your plant species."
+          },
+          {
+            "id": 2239,
+            "type": "watering",
+            "description": "Indian rubberplant (Ficus elastica) should be watered thoroughly until the excess water has drained out of the bottom of the container. Allow the top inch or 2 of soil to dry out before watering again. This plant does not like to sit in water, so it is important to avoid over-watering. During the active growing season, water every 7 to 10 days; during the dormancy period, water every 2 to 4 weeks."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 728,
+    "searched_name": "Aloe Vera",
+    "common_name": "aloe",
+    "scientific_name": [
+      "Aloe vera"
+    ],
+    "image_url": "https://s3.us-central-1.wasabisys.com/perenual/species_image/728_aloe_vera/regular/52619084582_6ebcfe6a74_b.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=0MPGHU7CIPXNPMVWMXUW%2F20260610%2Fus-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T083918Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=6df15a83afe5761b9c0c931da99d87ae01ce5bcbd571e3ee6cefef039f95f957",
+    "sunlight": [
+      "full sun"
+    ],
+    "watering": "Minimum",
+    "care_level": null,
+    "description": "Aloe vera is a fantastic plant species known for its many amazing health benefits. Consisting of thick leaves with a gel-like interior, aloe vera has long been used as a traditional remedy for treating skin conditions. It is a great source of vitamins, minerals, and amino acids, making it a great natural remedy for common ailments. Aloe vera is also incredibly versatile, with the gel and sap being used for everything from digestive disorders to eye health. It is even believed to reduce inflammation and improve circulation. With its myriad of benefits, aloe vera is definitely an amazing plant species.",
+    "care_guide": [
+      {
+        "id": 614,
+        "species_id": 728,
+        "common_name": "aloe",
+        "scientific_name": [
+          "Aloe vera"
+        ],
+        "section": [
+          {
+            "id": 1852,
+            "type": "pruning",
+            "description": "Pruning for the aloe plant should generally take place in early spring, after any danger of frost. Depending on the size and health of the plant, some pruning is necessary to promote new growth and remove unproductive foliage. You can prune away any dead or dried leaves as well as any flowers or any branches that have been damaged by excessive sunlight or wind. To achieve a symmetrical look, try removing any centers of the growth points that look overcrowded. For best results, try and only remove around 1/3 of the plant in each pruning session."
+          },
+          {
+            "id": 1849,
+            "type": "sunlight",
+            "description": "Aloe vera, a succulent plant species, needs a few hours of direct sunlight to remain healthy. It is best to provide 4 to 6 hours of direct sunlight a day for optimal growth and health. For mature aloe vera plants, morning sun is best because the intense afternoon rays can scald the leaves. If the aloe vera plants are receiving too much sunlight, their leaves will become brown or brittle and scorched. It is important to provide some shade during peak hours of the afternoon sun, especially in hotter climates. \n\nAloe vera plants can also tolerate partial shade, but direct sunlight helps promote growth and blooming. When keeping your aloe vera indoors, make sure it is placed near a south-facing window for maximum sunlight. Additionally, it is important to move the plant regularly to ensure all parts of the plant receive sunlight."
+          },
+          {
+            "id": 1845,
+            "type": "watering",
+            "description": "Aloe plants require little water and have very low water needs. Water once every 2 weeks in the spring and summer, and once a month in the wintertime. Make sure to water your aloe deeply, once it is wet, the soil should be completely saturated with moisture. Be sure to allow the soil to dry out completely before watering again to avoid root rot. It's a good idea to mist the plant every few days with purified water or tap water that has sat for 24 hours in an open container to dechlorinate it."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2193,
+    "searched_name": "Jade Plant",
+    "common_name": "jade plant",
+    "scientific_name": [
+      "Crassula ovata"
+    ],
+    "image_url": "https://s3.us-central-1.wasabisys.com/perenual/species_image/2193_crassula_ovata/regular/33253726791_980c738a1e_b.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=0MPGHU7CIPXNPMVWMXUW%2F20260610%2Fus-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T083924Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=ba1eeacccdb4ea5d4f6a9f6d1c6847c5810da0ba70d2afb996a6472361a647e2",
+    "sunlight": [
+      "full sun"
+    ],
+    "watering": "Minimum",
+    "care_level": "Moderate",
+    "description": "The Jade Plant is an amazing species native to South Africa. This small, slow-growing succulent grows sprouts of thick, energy-storing, glossy green leaves that form into a single-stemmed, rounded plant. It's also known as a money tree due to its popularity in bringing good luck and wealth. It is fairly low-maintenance as it is drought tolerant and grows in all types of light. It does need occasional trimming for looking bushy. It is great for all kinds of garden styles ranging from modern, eclectic, and traditional. The Jade Plant is sure to add lush happiness to any home or garden with its amazing vibrant life!",
+    "care_guide": [
+      {
+        "id": 415,
+        "species_id": 2193,
+        "common_name": "jade plant",
+        "scientific_name": [
+          "Crassula ovata"
+        ],
+        "section": [
+          {
+            "id": 240,
+            "type": "maintenance",
+            "description": ""
+          },
+          {
+            "id": 239,
+            "type": "pruning",
+            "description": "When the plant is actively developing, prune it in the spring or summer. Before using the scissors or pruning shears, ensure they are clean, sharp, and sterilized. To encourage fuller, bushier growth, prune away any diseased, broken, or withered branches and pinch off the very ends of the stems.\n\nTrash back lanky growth to a point immediately above a node to get a larger, more compact plant. If the plant has outgrown its container, repot it, prune the roots if needed, and ensure it has enough water."
+          },
+          {
+            "id": 238,
+            "type": "sunlight",
+            "description": "Crassula ovata thrives in bright, indirect light, but direct sunlight may burn its leaves. Jade plants need at least 4 hours of bright, indirect light daily to be healthy and not get leggy. Rotate jade plants to maintain a balanced light exposure. Keep growing lights at a safe distance from plants.\n\nJade plants need light from 12–18 inches away to avoid straining. It may benefit from more direct sunlight outdoors in the summer. To prevent sunburn, kids should gradually adjust to the brighter light. Due to fewer winter days, jade plants may need more light to flourish and prevent straining."
+          },
+          {
+            "id": 237,
+            "type": "watering",
+            "description": "Since they are drought-tolerant, jade plants do not need regular watering, and overwatering may cause root rot. Watering should be done when the soil is entirely dry, which might be every two to four weeks depending on the environment and other circumstances. It is critical to provide enough water to thoroughly wet the soil without allowing it to get waterlogged. \n\nBecause jade plants are sensitive to mineral buildup and hard water, watering them with distilled or rainwater or letting tap water soak for 24 hours is preferable. Watering should be done once a month in the winter when the plant is dormant and once a week or more in the summer when it is actively growing."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 627,
+    "searched_name": "Chinese Evergreen",
+    "common_name": "Chinese evergreen",
+    "scientific_name": [
+      "Aglaonema 'Red Gold'"
+    ],
+    "image_url": null,
+    "sunlight": [
+      "part sun/part shade",
+      "part shade"
+    ],
+    "watering": "Average",
+    "care_level": "Medium",
+    "description": "The Chinese evergreen (Aglaonema 'Red Gold') is one of the most amazing plants you can own. This stunning evergreen has a unique look, with its dark green leaves accented with intricate, eye catching red and gold stripes. Not only is it beautiful to look at, but it's incredibly easy to care for as well. It requires minimal attention and is perfect for even the busiest of gardeners. This hardy species prefers low light, so it can be grown indoors or in a shaded outdoor area with plenty of humidity. Its versatility and bold colors make it a standout choice for your home or office.",
+    "care_guide": [
+      {
+        "id": 484,
+        "species_id": 627,
+        "common_name": "Chinese evergreen",
+        "scientific_name": [
+          "Aglaonema 'Red Gold'"
+        ],
+        "section": [
+          {
+            "id": 1455,
+            "type": "pruning",
+            "description": "Chinese evergreen (Aglaonema 'Red Gold') plants should be pruned minimally, with only dead or damaged plant parts removed. Pruning should take place in early spring, before the plant begins to actively grow. Pruning should focus on removing any dead sections of the foliage and choosing leaves to help shape the overall form of the plant."
+          },
+          {
+            "id": 1454,
+            "type": "sunlight",
+            "description": "Chinese evergreen plants prefer bright, indirect light and should receive around 3 to 6 hours of sunlight a day. They like to be kept out of direct sunlight, as too much direct sunlight can cause their leaves to fade and become dry and crispy. In the morning, you should give them a few hours of direct sunlight. However, direct sunlight during the afternoon hours should be avoided, as this will cause the plant to become stressed. "
+          },
+          {
+            "id": 1452,
+            "type": "watering",
+            "description": "Chinese evergreens require frequent watering during growing seasons, meaning spring through fall. During these months should be watered consistently and thoroughly, about once every 1 or 2 weeks, until the excess drains from the drainage holes. In winter, significantly reduce the amount of water, allowing the soil to almost dry between waterings."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2531,
+    "searched_name": "Dracaena Marginata",
+    "common_name": "dragontree",
+    "scientific_name": [
+      "Dracaena marginata"
+    ],
+    "image_url": "https://s3.us-central-1.wasabisys.com/perenual/species_image/2531_dracaena_marginata/regular/24448909183_1a82d61ed5_b.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=0MPGHU7CIPXNPMVWMXUW%2F20260610%2Fus-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T083934Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=808cb96bfe458763fceedccf6ef5b709db2c9524dfd58cbb41780ec28fecf14a",
+    "sunlight": [
+      "part shade",
+      "full sun",
+      "part sun/part shade"
+    ],
+    "watering": "Average",
+    "care_level": "Moderate",
+    "description": "The dragontree (Dracaena marginata) is an amazing species of plant that adds a vibrant and striking look to any space. It has long, thin leaves that are deep green with a thin red stripe along the edges. Dragon trees can be surprisingly resilient, surviving low light and inconsistent watering. They even make great air-purifying plants! With proper care, these plants can live for decades and even grow up to 8 feet tall. Dragon trees make a stunning addition to any home, office, or living space, without requiring much effort.",
+    "care_guide": [
+      {
+        "id": 734,
+        "species_id": 2531,
+        "common_name": "dragontree",
+        "scientific_name": [
+          "Dracaena marginata"
+        ],
+        "section": [
+          {
+            "id": 2213,
+            "type": "pruning",
+            "description": "Pruning of a Dragon Tree is best done in the late winter or early spring (February or March). Pruning should be done lightly to ensure that the plant doesn’t look too sparse and lopsided. Remove only dead or damaged leaves and shoots from the main stem, not more than 1/4 of the total stem length. If the bush becomes thin and has too many gaps, then you can remove more around the area of the plant to make it look fuller. You may also lightly prune branches farther away from the main stem to give it a fuller, more even shape."
+          },
+          {
+            "id": 2197,
+            "type": "sunlight",
+            "description": "Dragontree plants need at least 4–6 hours of direct sunlight per day, preferably in the morning or early afternoon, when the sunlight is less intense and not as strong as in the middle of the day. If the plant is placed in too much sunlight, its foliage may become scorched and turn yellow. A gradual exposure to direct sunlight is best, as sudden exposure can be too intense for the leaves. Too little light may cause yellowing, drooping leaves, or slow growth. Dragontrees will do best when placed near a window facing south, east, or west, with a sheer curtain or other filter to limit the amount of direct sunlight."
+          },
+          {
+            "id": 2180,
+            "type": "watering",
+            "description": "Dragontree should be watered regularly, but infrequently, using lukewarm water. Generally, it is recommended to water your dragontree once a week, allowing the soil to dry out partially between waterings. If you notice the soil is dry at least 1 inch below the surface, it’s probably time to water the plant. When you water, make sure you water thoroughly until it starts to trickle out the drainage holes at the bottom of the pot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2773,
+    "searched_name": "Golden Pothos",
+    "common_name": "golden pothos",
+    "scientific_name": [
+      "Epipremnum aureum"
+    ],
+    "image_url": "https://s3.us-central-1.wasabisys.com/perenual/species_image/2773_epipremnum_aureum/regular/2560px-Epipremnum_aureum_31082012.jpg?X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=0MPGHU7CIPXNPMVWMXUW%2F20260610%2Fus-central-1%2Fs3%2Faws4_request&X-Amz-Date=20260610T083939Z&X-Amz-SignedHeaders=host&X-Amz-Expires=86400&X-Amz-Signature=a8ea41dbdd03b1b2e39670f773f0dc26b291b26fad243379240ae3a331c18dba",
+    "sunlight": [
+      "part sun/part shade"
+    ],
+    "watering": "Average",
+    "care_level": null,
+    "description": "Golden Pothos, also known as Epipremnum aureum, is an amazing, easy-care houseplant that is both aesthetically pleasing and resilient. The attractive variegated leaves of the plant grow rapidly and are easy to care for, making it a popular choice for beginners. Its glossy leaves drape gracefully in looping trails making it perfect for hanging baskets, wall mount containers, and table displays. The plant is also known to reduce various volatile organic compounds (VOCs) in the air that can be toxic, and can also help reduce snoring in bedrooms. Its natural resilience and ease of care makes the Golden Pothos a great choice for any plant lover, from beginner to advanced!",
+    "care_guide": [
+      {
+        "id": 37,
+        "species_id": 2773,
+        "common_name": "golden pothos",
+        "scientific_name": [
+          "Epipremnum aureum"
+        ],
+        "section": [
+          {
+            "id": 120,
+            "type": "pruning",
+            "description": "Golden pothos (Epipremnum aureum) prefer little pruning and should only be pruned if parts of the plant are overly long or overgrown. The best time to prune golden pothos is in the spring. Pruning can be done in 2 ways. First, gently pinch off the end of the tips of the stems. This will help to promote bushiness and encourage the plant to branch out. Second, prune off any dead or damaged stems. Only remove a small amount of the stems at a time, since drastic pruning can shock the plant and slow down growth. Pruning should be kept to a minimum so that the plant can stay healthy and lush."
+          },
+          {
+            "id": 119,
+            "type": "sunlight",
+            "description": "The golden pothos plant, also called Epipremnum aureum, is an evergreen vine that requires medium light, which means it needs to receive a few hours of direct sunlight each day. The golden pothos prefers its light to be indirect and bright. This can be achieved by providing the plant with early morning sunlight, which is the best source of light that maintains a healthy plant. When providing direct sun, the recommended amount of time should not exceed 4 to 5 hours of direct sunlight per day.\n\nToo much direct sunlight can scorch the delicate leaves, so it is important to find the right balance of light for the golden pothos."
+          },
+          {
+            "id": 118,
+            "type": "watering",
+            "description": "Golden Pothos plants should be watered when the top inch of soil feels dry to the touch. Depending on the temperature and light of the location where the pothos is placed, it should be watered anywhere from once every 5-7 days to once a week. A general rule of thumb is to give it a good, deep watering, allowing all the excess water to freely drain out the bottom of the pot. Allow the soil to dry out partially between waterings. Too much water can cause the roots of the plant to rot, while too little water can cause the foliage to turn brown."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": 2976,
     "searched_name": "Fittonia",
     "common_name": "Nerve Plant",

@@ -7,7 +7,7 @@ import com.google.gson.reflect.TypeToken
 object PlantJsonLoader {
     fun loadPlants(context: Context): List<PlantJson> {
         val json = context.assets
-            .open("plants_catalog.json")
+            .open("plants_catalog_with_care_instructions.json")
             .bufferedReader()
             .use { it.readText() }
 

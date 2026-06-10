@@ -34,6 +34,25 @@ import androidx.compose.foundation.verticalScroll
 import com.example.plantmate.data.getSunIconFromText
 import com.example.plantmate.data.getWaterIconFromText
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+private val BgPage = Color(0xFFF7F5F0)
+private val BgCard = Color.White
+private val BgNavBar = Color(0xFF3B3830)
+private val TextPrimary = Color(0xFF2C2A25)
+private val TextMuted = Color(0xFF8C8880)
+private val BorderCard = Color(0xFFE8E5DF)
+private val TextNavIdle = Color(0xFFABA9A3)
+
+enum class CareType {
+    WATERING,
+    FERTILIZING,
+    REPOTTING,
+    PRUNING
+}
 
 @Composable
 fun PlantInfoScreen(
@@ -58,8 +77,8 @@ fun PlantInfoScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFFDFDF8))
-            .padding(20.dp)
+            .background(BgPage)
+            .padding(top = 36.dp)
     ) {
         PlantInfoTopBar(
             navController = navController,
@@ -74,6 +93,7 @@ fun PlantInfoScreen(
         Column(
             modifier = Modifier
                 .weight(1f)
+                .padding(horizontal = 20.dp)
                 .verticalScroll(rememberScrollState())
         ) {
             Row(
@@ -136,7 +156,10 @@ fun PlantInfoScreen(
             }
         }
 
-        PlantInfoBottomBar(navController)
+        PlantInfoBottomBar(
+            navController = navController,
+            plantId = plantId
+        )
     }
     if (showDeleteDialog) {
         AlertDialog(
@@ -199,51 +222,78 @@ fun PlantInfoScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PlantInfoTopBar(
     navController: NavController,
     plantName: String,
     onDeleteClick: () -> Unit
 ) {
+    val dateLabel = try {
+        LocalDate.now().format(
+            DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.getDefault())
+        )
+    } catch (e: Exception) { "" }
+
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IconButton(onClick = { navController.navigate("settings") }) {
-            Icon(
-                imageVector = Icons.Default.Settings,
-                contentDescription = "Settings",
-                tint = Color(0xFF1F3D24),
-                modifier = Modifier.size(34.dp)
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = dateLabel.uppercase(),
+                color = TextMuted,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
+                letterSpacing = 1.2.sp
+            )
+
+            Text(
+                text = plantName.split(" ").joinToString(" ") { word ->
+                    word.replaceFirstChar { it.uppercase() }
+                },
+                color = TextPrimary,
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.5).sp
             )
         }
 
-        Text(
-            text = plantName.uppercase(),
-            modifier = Modifier.weight(1f),
-            color = Color(0xFF1F3D24),
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 3.sp
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(42.dp)
+                    .background(Color(0xFFF5D5CE), CircleShape)
+                    .clickable { onDeleteClick() },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = "Delete this plant",
+                    tint = Color(0xFFC62828),
+                    modifier = Modifier.size(20.dp)
+                )
+            }
 
-        IconButton(onClick = onDeleteClick) {
-            Icon(
-                imageVector = Icons.Default.Delete,
-                contentDescription = "Delete this plant",
-                tint = Color(0xFFB00020),
-                modifier = Modifier.size(32.dp)
-            )
-        }
+            Spacer(modifier = Modifier.width(10.dp))
 
-        IconButton(onClick = { navController.navigate("home") }) {
-            Icon(
-                imageVector = Icons.Default.Home,
-                contentDescription = "Home",
-                tint = Color(0xFF2F7D46),
-                modifier = Modifier.size(38.dp)
-            )
+            Box(
+                modifier = Modifier
+                    .size(42.dp)
+                    .background(BgNavBar, CircleShape)
+                    .clickable { navController.navigate("home") },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Home,
+                    contentDescription = "Home",
+                    tint = BgPage,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
         }
     }
 }
@@ -280,67 +330,69 @@ fun TabButton(
 }
 
 @Composable
-fun PlantInfoBottomBar(navController: NavController) {
+fun PlantInfoBottomBar(
+    navController: NavController,
+    plantId: Int
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 20.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.Bottom
+            .padding(horizontal = 16.dp, vertical = 20.dp)
+            .background(BgNavBar, RoundedCornerShape(22.dp))
+            .padding(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        SmallBottomButton(
-            icon = Icons.Default.Add,
-            label = "ADD PLANT",
-            onClick = { navController.navigate("add_plant") }
-        )
-
-        SmallBottomButton(
+        InfoNavBarButton(
             icon = Icons.Default.Warning,
             label = "HEALTH ASSISTANT",
-            onClick = { navController.navigate("health_assistant") }
+            active = false,
+            modifier = Modifier.weight(1f),
+            onClick = { navController.navigate("health_assistant?returnPlantId=$plantId") }
         )
 
-        SmallBottomButton(
+        InfoNavBarButton(
             icon = Icons.Default.ShoppingCart,
             label = "STORE ASSISTANT",
-            onClick = { navController.navigate("store_assistant") }
+            active = false,
+            modifier = Modifier.weight(1f),
+            onClick = { navController.navigate("store_assistant?returnPlantId=$plantId") }
         )
     }
 }
 
 @Composable
-fun SmallBottomButton(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+fun InfoNavBarButton(
+    icon: ImageVector,
     label: String,
+    active: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    Column(
-        modifier = Modifier.clickable { onClick() },
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Box(
-            modifier = Modifier
-                .size(58.dp)
-                .background(Color(0xFFF1F6EA), RoundedCornerShape(8.dp))
-                .border(1.dp, Color(0xFFD5DDCC), RoundedCornerShape(8.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                tint = Color(0xFF1F3D24),
-                modifier = Modifier.size(34.dp)
-            )
-        }
+    val bgColor = if (active) Color(0xFF4A6741) else Color.Transparent
+    val iconColor = if (active) Color(0xFFA8C8A0) else TextNavIdle
+    val labelColor = iconColor
 
-        Spacer(modifier = Modifier.height(6.dp))
+    Column(
+        modifier = modifier
+            .background(bgColor, RoundedCornerShape(16.dp))
+            .clickable { onClick() }
+            .padding(vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = label,
+            tint = iconColor,
+            modifier = Modifier.size(24.dp)
+        )
 
         Text(
             text = label,
-            color = Color(0xFF1F3D24),
+            color = labelColor,
             fontSize = 10.sp,
-            fontWeight = FontWeight.Bold,
-            lineHeight = 12.sp
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.4.sp
         )
     }
 }
@@ -351,28 +403,22 @@ fun PlantCareContent(
     statusColor: Color,
     plantViewModel: PlantViewModel
 ) {
+    val plants by plantViewModel.plants.collectAsState(initial = emptyList())
+    val plant = plants.find { it.id == plantId }
+
     val tasks by plantViewModel
         .getTasksForPlant(plantId)
         .collectAsState(initial = emptyList())
 
     var newTask by remember { mutableStateOf("") }
 
-    Box(
-        modifier = Modifier
-            .fillMaxWidth(),
-        contentAlignment = Alignment.Center
-    ) {
-        Box(
-            modifier = Modifier
-                .size(28.dp)
-                .background(statusColor, CircleShape)
-        )
+    if (plant == null) {
+        Text("Plant not found")
+        return
     }
 
-    Spacer(modifier = Modifier.height(28.dp))
-
     Text(
-        text = "TO DO:",
+        text = "MY TASKS:",
         color = Color(0xFF1F3D24),
         fontSize = 20.sp,
         fontWeight = FontWeight.Bold,
@@ -385,7 +431,7 @@ fun PlantCareContent(
         OutlinedTextField(
             value = newTask,
             onValueChange = { newTask = it },
-            label = { Text("New task") },
+            label = { Text("Add your own task") },
             modifier = Modifier.weight(1f)
         )
 
@@ -407,7 +453,7 @@ fun PlantCareContent(
         }
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(12.dp))
 
     tasks.forEach { task ->
         Row(
@@ -425,7 +471,7 @@ fun PlantCareContent(
                 text = task.title,
                 modifier = Modifier.weight(1f),
                 color = Color(0xFF1F3D24),
-                fontSize = 18.sp,
+                fontSize = 17.sp,
                 textDecoration = if (task.isDone) {
                     TextDecoration.LineThrough
                 } else {
@@ -434,15 +480,160 @@ fun PlantCareContent(
             )
 
             if (task.isDone) {
-                IconButton(
-                    onClick = {
-                        plantViewModel.deleteTask(task)
-                    }
-                ) {
+                IconButton(onClick = { plantViewModel.deleteTask(task) }) {
                     Icon(
                         imageVector = Icons.Default.Delete,
                         contentDescription = "Delete task",
                         tint = Color(0xFFB00020)
+                    )
+                }
+            }
+        }
+    }
+
+    Spacer(modifier = Modifier.height(28.dp))
+
+    Text(
+        text = "CARE REMINDERS:",
+        color = Color(0xFF1F3D24),
+        fontSize = 20.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 2.sp
+    )
+
+    Spacer(modifier = Modifier.height(12.dp))
+
+    if (plant.careInstructions == null) {
+        Text(
+            text = "No care instructions found for this plant.",
+            color = Color(0xFF9A5B2F),
+            fontSize = 14.sp
+        )
+    }
+
+    plant.careInstructions?.watering?.let {
+        CareInstructionCard(
+            title = "Water",
+            icon = Icons.Default.WaterDrop,
+            instruction = it.instruction,
+            trigger = it.trigger,
+            frequency = it.frequency_label,
+            caution = it.caution
+        )
+    }
+
+    plant.careInstructions?.pruning?.let {
+        CareInstructionCard(
+            title = "Prune",
+            icon = Icons.Default.ContentCut,
+            instruction = it.instruction,
+            trigger = it.trigger,
+            frequency = it.frequency_label,
+            caution = it.caution
+        )
+    }
+
+    plant.careInstructions?.fertilizing?.let {
+        if (it.source_section != null) {
+            CareInstructionCard(
+                title = "Fertilize",
+                icon = Icons.Default.Spa,
+                instruction = it.instruction,
+                trigger = it.trigger,
+                frequency = it.frequency_label,
+                caution = it.caution
+            )
+        }
+    }
+
+    plant.careInstructions?.repotting?.let {
+        if (it.source_section != null) {
+            CareInstructionCard(
+                title = "Repot",
+                icon = Icons.Default.Home,
+                instruction = it.instruction,
+                trigger = it.trigger,
+                frequency = it.frequency_label,
+                caution = it.caution
+            )
+        }
+    }
+
+}
+
+@Composable
+fun CareInstructionCard(
+    title: String,
+    icon: ImageVector,
+    instruction: String?,
+    trigger: String?,
+    frequency: String?,
+    caution: String?
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 7.dp),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White)
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.Top
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = title,
+                tint = Color(0xFF2F7D46),
+                modifier = Modifier.size(30.dp)
+            )
+
+            Spacer(modifier = Modifier.width(14.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    color = Color(0xFF1F3D24),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                if (!instruction.isNullOrBlank()) {
+                    Text(
+                        text = instruction,
+                        color = Color(0xFF1F3D24),
+                        fontSize = 15.sp,
+                        lineHeight = 20.sp
+                    )
+                }
+
+                if (!trigger.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = trigger,
+                        color = Color(0xFF6A7566),
+                        fontSize = 14.sp,
+                        lineHeight = 19.sp
+                    )
+                }
+
+                if (!frequency.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = frequency,
+                        color = Color(0xFF2F7D46),
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
+
+                if (!caution.isNullOrBlank()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = caution,
+                        color = Color(0xFF9A5B2F),
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp
                     )
                 }
             }
@@ -470,7 +661,9 @@ fun PlantDetailsContent(
     Spacer(modifier = Modifier.height(14.dp))
 
     Text(
-        text = plantName,
+        text = plantName.split(" ").joinToString(" ") { word ->
+            word.replaceFirstChar { it.uppercase() }
+        },
         color = Color(0xFF1F3D24),
         fontSize = 22.sp,
         fontWeight = FontWeight.Bold

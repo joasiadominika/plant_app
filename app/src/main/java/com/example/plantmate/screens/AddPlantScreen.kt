@@ -170,7 +170,8 @@ fun AddPlantScreen(
                         description = plantToSave.description,
                         pruning = pruning,
                         sunlightInfo = sunlightInfo,
-                        wateringInfo = wateringInfo
+                        wateringInfo = wateringInfo,
+                        care_instructions = plantToSave.care_instructions
                     )
 
                     navController.navigate("home")

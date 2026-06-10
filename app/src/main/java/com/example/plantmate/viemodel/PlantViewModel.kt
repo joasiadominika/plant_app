@@ -3,6 +3,7 @@ package com.example.plantmate.viewmodel
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.plantmate.data.CareInstructions
 import com.example.plantmate.data.Plant
 import com.example.plantmate.data.PlantDatabase
 import kotlinx.coroutines.flow.Flow
@@ -24,7 +25,8 @@ class PlantViewModel(application: Application) : AndroidViewModel(application) {
         description: String?,
         pruning: String?,
         sunlightInfo: String?,
-        wateringInfo: String?
+        wateringInfo: String?,
+        care_instructions: CareInstructions?
     ) {
         viewModelScope.launch {
             dao.insertPlant(
@@ -36,7 +38,8 @@ class PlantViewModel(application: Application) : AndroidViewModel(application) {
                     description = description,
                     pruning = pruning,
                     sunlightInfo = sunlightInfo,
-                    wateringInfo = wateringInfo
+                    wateringInfo = wateringInfo,
+                    careInstructions = care_instructions
                 )
             )
         }

@@ -7,6 +7,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -30,6 +32,22 @@ import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.filled.DeviceThermostat
 import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.shape.CircleShape
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import androidx.compose.material.icons.filled.ArrowBack
+
+// Design tokens — same as HomeScreen
+private val BgPage       = Color(0xFFF7F5F0)
+private val BgCard       = Color.White
+private val BgNavBar     = Color(0xFF3B3830)
+private val BgNavActive  = Color(0xFF4A6741)
+private val TextPrimary  = Color(0xFF2C2A25)
+private val TextMuted    = Color(0xFF8C8880)
+private val TextNavActive = Color(0xFFA8C8A0)
+private val TextNavIdle  = Color(0xFFABA9A3)
+private val BorderCard   = Color(0xFFE8E5DF)
 
 data class CatalogPlant(
     val name: String,
@@ -40,137 +58,208 @@ data class CatalogPlant(
 )
 
 val catalogPlants = listOf(
-    CatalogPlant("Snake Plant", "Low", "Low", "Medium", "Easy"),
-    CatalogPlant("Pothos", "Medium", "Medium", "Medium", "Easy"),
-    CatalogPlant("Aloe Vera", "High", "Low", "Warm", "Easy"),
-    CatalogPlant("Alocasia", "Medium", "High", "Warm", "Medium"),
-    CatalogPlant("Calathea", "Medium", "High", "Warm", "Hard"),
-    CatalogPlant("Rubber Plant", "Medium", "Medium", "Medium", "Easy")
+    CatalogPlant("Snake Plant", "Low",    "Low",    "Medium", "Easy"),
+    CatalogPlant("Pothos",      "Medium", "Medium", "Medium", "Easy"),
+    CatalogPlant("Aloe Vera",   "High",   "Low",    "Warm",   "Easy"),
+    CatalogPlant("Alocasia",    "Medium", "High",   "Warm",   "Medium"),
+    CatalogPlant("Calathea",    "Medium", "High",   "Warm",   "Hard"),
+    CatalogPlant("Rubber Plant","Medium", "Medium", "Medium", "Easy")
 )
 
 @Composable
 fun StoreAssistantScreen(
     navController: NavController,
-    plantViewModel: PlantViewModel
+    plantViewModel: PlantViewModel,
+    returnPlantId: Int? = null
 ) {
     val savedSettings by plantViewModel.roomSettings.collectAsState(initial = null)
 
-    var sunlight by remember { mutableStateOf("Medium") }
-    var humidity by remember { mutableStateOf("Medium") }
+    var sunlight    by remember { mutableStateOf("Medium") }
+    var humidity    by remember { mutableStateOf("Medium") }
     var temperature by remember { mutableStateOf("Medium") }
-
     var customRoomSettings by remember { mutableStateOf(false) }
 
     LaunchedEffect(savedSettings) {
         if (!customRoomSettings) {
-            sunlight = savedSettings?.sunlight ?: "Medium"
-            humidity = savedSettings?.humidity ?: "Medium"
+            sunlight    = savedSettings?.sunlight    ?: "Medium"
+            humidity    = savedSettings?.humidity    ?: "Medium"
             temperature = savedSettings?.temperature ?: "Medium"
         }
     }
 
     var selectedPlant by remember { mutableStateOf(catalogPlants.first().name) }
-
     var mode by remember { mutableStateOf<String?>(null) }
-
     val selectedCatalogPlant = catalogPlants.first { it.name == selectedPlant }
 
-    LazyColumn(
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFFDFDF8))
-            .padding(20.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .background(BgPage)
+            .padding(top = 36.dp)
     ) {
-        item {
-            StoreAssistantTopBar(navController)
-        }
-
-        item {
-            RoomConditionsSection(
-                customRoomSettings = customRoomSettings,
-                onToggleCustomSettings = {
-                    customRoomSettings = !customRoomSettings
-
-                    if (!customRoomSettings) {
-                        sunlight = savedSettings?.sunlight ?: "Medium"
-                        humidity = savedSettings?.humidity ?: "Medium"
-                        temperature = savedSettings?.temperature ?: "Medium"
-                    }
-                },
-                sunlight = sunlight,
-                humidity = humidity,
-                temperature = temperature,
-                onSunlightSelected = { sunlight = it },
-                onHumiditySelected = { humidity = it },
-                onTemperatureSelected = { temperature = it }
-            )
-        }
-
-        item {
-            AssistantActionCard(
-                icon = Icons.Default.CheckCircle,
-                title = "Check Plant Compatibility",
-                description = "See whether a plant matches your room conditions.",
-                backgroundColor = Color(0xFFEAF7E7),
-                onClick = { mode = "compatibility" }
-            )
-
-            Spacer(modifier = Modifier.height(14.dp))
-
-            AssistantActionCard(
-                icon = Icons.Default.AutoAwesome,
-                title = "Recommended Plants",
-                description = "Discover plants suitable for your environment.",
-                backgroundColor = Color(0xFFF3F8E6),
-                onClick = { mode = "recommendations" }
-            )
-        }
-
-        item {
-            Spacer(modifier = Modifier.height(12.dp))
-        }
-
-        when (mode) {
-            "compatibility" -> {
-                item {
-                    CompatibilitySection(
-                        selectedPlant = selectedPlant,
-                        onPlantSelected = { selectedPlant = it },
-                        plant = selectedCatalogPlant,
-                        sunlight = sunlight,
-                        humidity = humidity,
-                        temperature = temperature
-                    )
+        StoreAssistantTopBar(
+            returnPlantId = returnPlantId,
+            onBackClick = {
+                if (returnPlantId != null) {
+                    navController.navigate("plant/$returnPlantId/care")
                 }
+            },
+            onHomeClick = { navController.navigate("home") }
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentPadding = PaddingValues(bottom = 8.dp)
+        ) {
+            item {
+                RoomConditionsSection(
+                    customRoomSettings = customRoomSettings,
+                    onToggleCustomSettings = {
+                        customRoomSettings = !customRoomSettings
+                        if (!customRoomSettings) {
+                            sunlight    = savedSettings?.sunlight    ?: "Medium"
+                            humidity    = savedSettings?.humidity    ?: "Medium"
+                            temperature = savedSettings?.temperature ?: "Medium"
+                        }
+                    },
+                    sunlight = sunlight,
+                    humidity = humidity,
+                    temperature = temperature,
+                    onSunlightSelected = { sunlight = it },
+                    onHumiditySelected = { humidity = it },
+                    onTemperatureSelected = { temperature = it }
+                )
             }
 
-            "recommendations" -> {
-                val groupedPlants = catalogPlants
-                    .map { plant ->
-                        plant to compatibilityScore(plant, sunlight, humidity, temperature)
+            item {
+                AssistantActionCard(
+                    icon = Icons.Default.CheckCircle,
+                    title = "Check Plant Compatibility",
+                    description = "See whether a plant matches your room conditions.",
+                    onClick = { mode = "compatibility" }
+                )
+            }
+
+            item {
+                AssistantActionCard(
+                    icon = Icons.Default.AutoAwesome,
+                    title = "Recommended Plants",
+                    description = "Discover plants suitable for your environment.",
+                    onClick = { mode = "recommendations" }
+                )
+            }
+
+            item { Spacer(modifier = Modifier.height(4.dp)) }
+
+            when (mode) {
+                "compatibility" -> {
+                    item {
+                        CompatibilitySection(
+                            selectedPlant = selectedPlant,
+                            onPlantSelected = { selectedPlant = it },
+                            plant = selectedCatalogPlant,
+                            sunlight = sunlight,
+                            humidity = humidity,
+                            temperature = temperature
+                        )
                     }
-                    .groupBy { (_, score) ->
-                        when (score) {
-                            3 -> "PERFECT MATCH"
-                            2 -> "GOOD MATCH"
-                            else -> "RISKY CHOICE"
+                }
+                "recommendations" -> {
+                    val groupedPlants = catalogPlants
+                        .map { plant -> plant to compatibilityScore(plant, sunlight, humidity, temperature) }
+                        .groupBy { (_, score) ->
+                            when (score) {
+                                3    -> "PERFECT MATCH"
+                                2    -> "GOOD MATCH"
+                                else -> "RISKY CHOICE"
+                            }
                         }
-                    }
+                    RecommendationGroup("PERFECT MATCH", groupedPlants["PERFECT MATCH"].orEmpty())
+                    RecommendationGroup("GOOD MATCH",    groupedPlants["GOOD MATCH"].orEmpty())
+                    RecommendationGroup("RISKY CHOICE",  groupedPlants["RISKY CHOICE"].orEmpty())
+                }
+            }
+        }
+    }
+}
 
-                RecommendationGroup(
-                    title = "PERFECT MATCH",
-                    plants = groupedPlants["PERFECT MATCH"].orEmpty()
-                )
+@Composable
+fun StoreAssistantTopBar(
+    returnPlantId: Int?,
+    onBackClick: () -> Unit,
+    onHomeClick: () -> Unit
+) {
+    val dateLabel = try {
+        LocalDate.now().format(
+            DateTimeFormatter.ofPattern("EEEE, MMMM d", Locale.getDefault())
+        )
+    } catch (e: Exception) { "" }
 
-                RecommendationGroup(
-                    title = "GOOD MATCH",
-                    plants = groupedPlants["GOOD MATCH"].orEmpty()
-                )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp, vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column {
+            Text(
+                text = dateLabel.uppercase(),
+                color = TextMuted,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
+                letterSpacing = 1.2.sp
+            )
 
-                RecommendationGroup(
-                    title = "RISKY CHOICE",
-                    plants = groupedPlants["RISKY CHOICE"].orEmpty()
+            Text(
+                text = "My Garden",
+                color = TextPrimary,
+                fontSize = 26.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.5).sp
+            )
+        }
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (returnPlantId != null) {
+                Box(
+                    modifier = Modifier
+                        .size(42.dp)
+                        .background(BgCard, CircleShape)
+                        .clickable { onBackClick() },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.ArrowBack,
+                        contentDescription = "Back to plant",
+                        tint = TextPrimary,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(10.dp))
+            }
+
+            Box(
+                modifier = Modifier
+                    .size(42.dp)
+                    .background(BgNavBar, CircleShape)
+                    .clickable { onHomeClick() },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Home,
+                    contentDescription = "Home",
+                    tint = BgPage,
+                    modifier = Modifier.size(22.dp)
                 )
             }
         }
@@ -178,39 +267,38 @@ fun StoreAssistantScreen(
 }
 
 @Composable
-fun StoreAssistantTopBar(navController: NavController) {
+fun BottomNav(navController: NavController) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 20.dp)
+            .background(BgNavBar, RoundedCornerShape(22.dp))
+            .padding(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Icon(
-            imageVector = Icons.Default.ShoppingCart,
-            contentDescription = null,
-            tint = Color(0xFF1F3D24),
-            modifier = Modifier.size(34.dp)
-        )
-
-        Text(
-            text = "STORE ASSISTANT",
+        NavBarButton(
+            icon = Icons.Default.Add,
+            label = "ADD PLANT",
+            active = false,
             modifier = Modifier.weight(1f),
-            color = Color(0xFF1F3D24),
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 2.sp
+            onClick = { navController.navigate("add_plant") }
         )
-
-        IconButton(onClick = { navController.navigate("home") }) {
-            Icon(
-                imageVector = Icons.Default.Home,
-                contentDescription = "Home",
-                tint = Color(0xFF2F7D46),
-                modifier = Modifier.size(36.dp)
-            )
-        }
+        NavBarButton(
+            icon = Icons.Default.ShoppingCart,
+            label = "STORE ASSISTANT",
+            active = true,
+            modifier = Modifier.weight(1f),
+            onClick = { /* already here */ }
+        )
+        NavBarButton(
+            icon = Icons.Default.Settings,
+            label = "SETTINGS",
+            active = false,
+            modifier = Modifier.weight(1f),
+            onClick = { navController.navigate("settings") }
+        )
     }
 }
-
-
 
 @Composable
 fun RoomConditionsSection(
@@ -223,30 +311,50 @@ fun RoomConditionsSection(
     onHumiditySelected: (String) -> Unit,
     onTemperatureSelected: (String) -> Unit
 ) {
-    Text(
-        text = if (customRoomSettings) "ROOM CONDITIONS" else "YOUR ROOM CONDITIONS",
-        color = Color(0xFF1F3D24),
-        fontSize = 24.sp,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 1.sp
-    )
-
-    Text(
-        text = if (customRoomSettings) "for this search" else "saved room settings",
-        color = Color(0xFF5F665C),
-        fontSize = 16.sp
-    )
-
-    Spacer(modifier = Modifier.height(14.dp))
-
-    RoomSettingsButton(
-        text = if (customRoomSettings) "USE MY ROOM SETTINGS" else "CHANGE SETTINGS FOR THIS SEARCH",
-        subtitle = if (customRoomSettings) "Apply your saved room conditions" else "Adjust conditions only for this search",
-        onClick = onToggleCustomSettings
-    )
+    // Toggle card
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onToggleCustomSettings() },
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = TextPrimary),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                imageVector = Icons.Default.Home,
+                contentDescription = null,
+                tint = TextNavActive,
+                modifier = Modifier.size(28.dp)
+            )
+            Spacer(modifier = Modifier.width(14.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = if (customRoomSettings) "USE MY ROOM SETTINGS" else "CHANGE SETTINGS FOR THIS SEARCH",
+                    color = Color(0xFFF7F5F0),
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.5.sp
+                )
+                Text(
+                    text = if (customRoomSettings) "Apply your saved room conditions" else "Adjust conditions only for this search",
+                    color = TextMuted,
+                    fontSize = 12.sp
+                )
+            }
+            Icon(
+                imageVector = Icons.Default.KeyboardArrowRight,
+                contentDescription = null,
+                tint = TextMuted
+            )
+        }
+    }
 
     if (customRoomSettings) {
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(10.dp))
 
         ConditionSelectorCard(
             icon = Icons.Default.WbSunny,
@@ -284,59 +392,6 @@ fun RoomConditionsSection(
 }
 
 @Composable
-fun RoomSettingsButton(
-    text: String,
-    subtitle: String,
-    onClick: () -> Unit
-) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick() },
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = Color(0xFFF4FBF3)
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
-        Row(
-            modifier = Modifier.padding(18.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = Icons.Default.Home,
-                contentDescription = null,
-                tint = Color(0xFF2F7D46),
-                modifier = Modifier.size(34.dp)
-            )
-
-            Spacer(modifier = Modifier.width(16.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = text,
-                    color = Color(0xFF1F3D24),
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Text(
-                    text = subtitle,
-                    color = Color(0xFF5F665C),
-                    fontSize = 13.sp
-                )
-            }
-
-            Icon(
-                imageVector = Icons.Default.KeyboardArrowRight,
-                contentDescription = null,
-                tint = Color(0xFF2F7D46)
-            )
-        }
-    }
-}
-
-@Composable
 fun ConditionSelectorCard(
     icon: ImageVector,
     title: String,
@@ -350,41 +405,63 @@ fun ConditionSelectorCard(
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 14.dp),
-        shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFFAFDF9)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            .padding(bottom = 10.dp),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = BgCard),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        border = CardDefaults.outlinedCardBorder().copy(
+            brush = androidx.compose.ui.graphics.SolidColor(BorderCard),
+            width = 1.dp
+        )
     ) {
-        BoxWithConstraints(
-            modifier = Modifier.padding(16.dp)
-        ) {
-            val compact = maxWidth < 360.dp
-
-            if (compact) {
-                Column {
-                    ConditionInfo(icon, title, subtitle, iconBackground, iconColor)
-
-                    Spacer(modifier = Modifier.height(14.dp))
-
-                    GreenChipRow(options, selected, onSelected)
-                }
-            } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(44.dp)
+                        .background(iconBackground, RoundedCornerShape(12.dp)),
+                    contentAlignment = Alignment.Center
                 ) {
-                    ConditionInfo(
-                        icon = icon,
-                        title = title,
-                        subtitle = subtitle,
-                        iconBackground = iconBackground,
-                        iconColor = iconColor,
-                        modifier = Modifier.weight(1f)
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = null,
+                        tint = iconColor,
+                        modifier = Modifier.size(24.dp)
                     )
+                }
+                Spacer(modifier = Modifier.width(12.dp))
+                Column {
+                    Text(text = title,    color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    Text(text = subtitle, color = TextMuted,   fontSize = 12.sp, lineHeight = 16.sp)
+                }
+            }
 
-                    Spacer(modifier = Modifier.width(14.dp))
+            Spacer(modifier = Modifier.height(12.dp))
 
-                    GreenChipRow(options, selected, onSelected)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                options.forEach { option ->
+                    val isSelected = selected == option
+                    Box(
+                        modifier = Modifier
+                            .background(
+                                if (isSelected) BgNavBar else Color.Transparent,
+                                RoundedCornerShape(8.dp)
+                            )
+                            .border(
+                                1.dp,
+                                if (isSelected) BgNavBar else BorderCard,
+                                RoundedCornerShape(8.dp)
+                            )
+                            .clickable { onSelected(option) }
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                    ) {
+                        Text(
+                            text = option,
+                            color = if (isSelected) Color(0xFFF7F5F0) else TextMuted,
+                            fontSize = 13.sp,
+                            fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
+                        )
+                    }
                 }
             }
         }
@@ -392,85 +469,46 @@ fun ConditionSelectorCard(
 }
 
 @Composable
-fun ConditionInfo(
+fun AssistantActionCard(
     icon: ImageVector,
     title: String,
-    subtitle: String,
-    iconBackground: Color,
-    iconColor: Color,
-    modifier: Modifier = Modifier
+    description: String,
+    onClick: () -> Unit
 ) {
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.CenterVertically
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick() },
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = BgCard),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+        border = CardDefaults.outlinedCardBorder().copy(
+            brush = androidx.compose.ui.graphics.SolidColor(BorderCard),
+            width = 1.dp
+        )
     ) {
-        Box(
-            modifier = Modifier
-                .size(54.dp)
-                .background(iconBackground, RoundedCornerShape(50)),
-            contentAlignment = Alignment.Center
+        Row(
+            modifier = Modifier.padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = iconColor,
-                modifier = Modifier.size(30.dp)
-            )
-        }
-
-        Spacer(modifier = Modifier.width(14.dp))
-
-        Column {
-            Text(
-                text = title,
-                color = Color(0xFF1F3D24),
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold
-            )
-
-            Text(
-                text = subtitle,
-                color = Color(0xFF5F665C),
-                fontSize = 13.sp,
-                lineHeight = 17.sp
-            )
-        }
-    }
-}
-
-@Composable
-fun GreenChipRow(
-    options: List<String>,
-    selected: String,
-    onSelected: (String) -> Unit
-) {
-    Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        options.forEach { option ->
-            FilterChip(
-                selected = selected == option,
-                onClick = { onSelected(option) },
-                label = {
-                    Text(
-                        text = option,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.Medium
-                    )
-                },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = Color(0xFFDDEEDC),
-                    selectedLabelColor = Color(0xFF1F3D24),
-                    containerColor = Color.White,
-                    labelColor = Color(0xFF1F3D24)
-                ),
-                border = FilterChipDefaults.filterChipBorder(
-                    enabled = true,
-                    selected = selected == option,
-                    borderColor = Color(0xFFC8D3C4),
-                    selectedBorderColor = Color(0xFF9AC8A0)
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .background(BgPage, RoundedCornerShape(12.dp)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = icon,
+                    contentDescription = title,
+                    tint = BgNavBar,
+                    modifier = Modifier.size(24.dp)
                 )
-            )
+            }
+            Spacer(modifier = Modifier.width(14.dp))
+            Column {
+                Text(text = title,       color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                Text(text = description, color = TextMuted,   fontSize = 13.sp, lineHeight = 18.sp)
+            }
         }
     }
 }
@@ -484,198 +522,90 @@ fun CompatibilitySection(
     humidity: String,
     temperature: String
 ) {
-    Text(
-        text = "CHOOSE PLANT",
-        color = Color(0xFF1F3D24),
-        fontSize = 18.sp,
-        fontWeight = FontWeight.Bold
-    )
-
+    Text("CHOOSE PLANT", color = TextMuted, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.5.sp)
     Spacer(modifier = Modifier.height(10.dp))
 
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         catalogPlants.take(3).forEach { catalogPlant ->
-            FilterChip(
-                selected = selectedPlant == catalogPlant.name,
-                onClick = { onPlantSelected(catalogPlant.name) },
-                label = { Text(catalogPlant.name) }
-            )
+            val isSelected = selectedPlant == catalogPlant.name
+            Box(
+                modifier = Modifier
+                    .background(if (isSelected) BgNavBar else BgCard, RoundedCornerShape(8.dp))
+                    .border(1.dp, if (isSelected) BgNavBar else BorderCard, RoundedCornerShape(8.dp))
+                    .clickable { onPlantSelected(catalogPlant.name) }
+                    .padding(horizontal = 14.dp, vertical = 8.dp)
+            ) {
+                Text(
+                    text = catalogPlant.name,
+                    color = if (isSelected) Color(0xFFF7F5F0) else TextMuted,
+                    fontSize = 13.sp,
+                    fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
+                )
+            }
         }
     }
 
-    Spacer(modifier = Modifier.height(18.dp))
+    Spacer(modifier = Modifier.height(16.dp))
 
     val score = compatibilityScore(plant, sunlight, humidity, temperature)
-
     CompatibilityResultCard(
-        plant = plant,
-        score = score,
-        result = when (score) {
-            3 -> "Great match"
-            2 -> "Medium match"
-            1 -> "Weak match"
-            else -> "Not recommended"
-        },
+        plant = plant, score = score,
+        result = when (score) { 3 -> "Great match"; 2 -> "Medium match"; 1 -> "Weak match"; else -> "Not recommended" },
         description = compatibilityDescription(score),
-        sunlight = sunlight,
-        humidity = humidity,
-        temperature = temperature
+        sunlight = sunlight, humidity = humidity, temperature = temperature
     )
 }
 
 @Composable
 fun CompatibilityResultCard(
-    plant: CatalogPlant,
-    score: Int,
-    result: String,
-    description: String,
-    sunlight: String,
-    humidity: String,
-    temperature: String
+    plant: CatalogPlant, score: Int, result: String, description: String,
+    sunlight: String, humidity: String, temperature: String
 ) {
-    val cardColor = when (score) {
-        3 -> Color(0xFFF0F8EE)
-        2 -> Color(0xFFFFF8D8)
-        else -> Color(0xFFFFEFEC)
-    }
-
-    val badgeColor = when (score) {
-        3 -> Color(0xFF9AC8A0)
-        2 -> Color(0xFFFFD43B)
-        else -> Color(0xFFE89A8A)
-    }
-
-    val resultColor = when (score) {
-        3 -> Color(0xFF2F7D46)   // green - Great match
-        2 -> Color(0xFFE0A800)   // yellow - Medium match
-        else -> Color(0xFFC62828) // red - Weak match / Not recommended
-    }
+    val cardColor = when (score) { 3 -> Color(0xFFF0F8EE); 2 -> Color(0xFFFFF8D8); else -> Color(0xFFFFEFEC) }
+    val badgeColor = when (score) { 3 -> Color(0xFF9AC8A0); 2 -> Color(0xFFFFD43B); else -> Color(0xFFE89A8A) }
+    val resultColor = when (score) { 3 -> Color(0xFF2F7D46); 2 -> Color(0xFFE0A800); else -> Color(0xFFC62828) }
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .shadow(2.dp, RoundedCornerShape(22.dp))
-            .background(cardColor, RoundedCornerShape(22.dp))
+            .shadow(2.dp, RoundedCornerShape(18.dp))
+            .background(cardColor, RoundedCornerShape(18.dp))
             .padding(18.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = plant.name,
-                    color = Color(0xFF1F3D24),
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Text(
-                    text = result.uppercase(),
-                    color = resultColor,
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 1.sp
-                )
+                Text(plant.name, color = TextPrimary, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                Text(result.uppercase(), color = resultColor, fontSize = 14.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.8.sp)
             }
-
-            Box(
-                modifier = Modifier
-                    .background(badgeColor, RoundedCornerShape(50))
-                    .padding(horizontal = 12.dp, vertical = 6.dp)
-            ) {
-                Text(
-                    text = "$score/3",
-                    color = Color(0xFF1F3D24),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold
-                )
+            Box(modifier = Modifier.background(badgeColor, RoundedCornerShape(50)).padding(horizontal = 12.dp, vertical = 6.dp)) {
+                Text("$score/3", color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
             }
         }
-
         Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = description,
-            color = Color(0xFF6A7566),
-            fontSize = 14.sp,
-            lineHeight = 19.sp
-        )
-
+        Text(description, color = TextMuted, fontSize = 13.sp, lineHeight = 18.sp)
         Spacer(modifier = Modifier.height(10.dp))
-
         SoftDivider()
-
-        ConditionLine(
-            icon = Icons.Default.WbSunny,
-            label = "Sunlight",
-            roomValue = sunlight,
-            plantValue = plant.sunlight
-        )
-
+        ConditionLine(Icons.Default.WbSunny,          "Sunlight",     sunlight,    plant.sunlight)
         SoftDivider()
-
-        ConditionLine(
-            icon = Icons.Default.WaterDrop,
-            label = "Humidity",
-            roomValue = humidity,
-            plantValue = plant.humidity
-        )
-
+        ConditionLine(Icons.Default.WaterDrop,         "Humidity",     humidity,    plant.humidity)
         SoftDivider()
-
-        ConditionLine(
-            icon = Icons.Default.DeviceThermostat,
-            label = "Temperature",
-            roomValue = temperature,
-            plantValue = plant.temperature
-        )
+        ConditionLine(Icons.Default.DeviceThermostat,  "Temperature",  temperature, plant.temperature)
     }
 }
 
 @Composable
-fun ConditionLine(
-    icon: ImageVector,
-    label: String,
-    roomValue: String,
-    plantValue: String
-) {
+fun ConditionLine(icon: ImageVector, label: String, roomValue: String, plantValue: String) {
     val isOk = roomValue == plantValue
     val accentColor = if (isOk) Color(0xFF2F7D46) else Color(0xFFC62828)
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = accentColor.copy(alpha = 0.75f),
-            modifier = Modifier.size(36.dp)
-        )
-
-        Spacer(modifier = Modifier.width(22.dp))
-
+    Row(modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(imageVector = icon, contentDescription = null, tint = accentColor.copy(alpha = 0.75f), modifier = Modifier.size(30.dp))
+        Spacer(modifier = Modifier.width(16.dp))
         Column {
+            Text(label, color = accentColor, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            Spacer(modifier = Modifier.height(2.dp))
             Text(
-                text = label,
-                color = accentColor,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.Bold
-            )
-
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = if (isOk)
-                    "good match ($roomValue)"
-                else
-                    "needs $plantValue • your room has $roomValue",
-                color = Color(0xFF5F665C),
-                fontSize = 15.sp,
-                lineHeight = 20.sp
+                if (isOk) "good match ($roomValue)" else "needs $plantValue • your room has $roomValue",
+                color = TextMuted, fontSize = 13.sp, lineHeight = 18.sp
             )
         }
     }
@@ -683,206 +613,66 @@ fun ConditionLine(
 
 @Composable
 fun SoftDivider() {
-    Divider(
-        color = Color(0xFFDDE4D8),
-        thickness = 1.dp
-    )
+    Divider(color = BorderCard, thickness = 1.dp)
 }
 
-fun compatibilityScore(
-    plant: CatalogPlant,
-    sunlight: String,
-    humidity: String,
-    temperature: String
-): Int {
+fun compatibilityScore(plant: CatalogPlant, sunlight: String, humidity: String, temperature: String): Int {
     var score = 0
-
     if (plant.sunlight == sunlight) score++
     if (plant.humidity == humidity) score++
     if (plant.temperature == temperature) score++
-
     return score
 }
 
-fun compatibilityDescription(score: Int): String {
-    return when (score) {
-        3 -> "This plant should thrive in your room conditions."
-        2 -> "This plant can work, but one condition may need adjustment."
-        1 -> "This plant may struggle in your room."
-        else -> "This plant does not match your current room conditions."
-    }
+fun compatibilityDescription(score: Int) = when (score) {
+    3    -> "This plant should thrive in your room conditions."
+    2    -> "This plant can work, but one condition may need adjustment."
+    1    -> "This plant may struggle in your room."
+    else -> "This plant does not match your current room conditions."
 }
 
-fun LazyListScope.RecommendationGroup(
-    title: String,
-    plants: List<Pair<CatalogPlant, Int>>
-) {
+fun LazyListScope.RecommendationGroup(title: String, plants: List<Pair<CatalogPlant, Int>>) {
+    if (plants.isEmpty()) return
     val description = when (title) {
         "PERFECT MATCH" -> "These plants should thrive in your room conditions."
-        "GOOD MATCH" -> "These plants can work, but one condition may need adjustment."
-        else -> "These plants may struggle in your current conditions."
+        "GOOD MATCH"    -> "These plants can work, but one condition may need adjustment."
+        else            -> "These plants may struggle in your current conditions."
     }
-    val headerColor = when (title) {
-        "PERFECT MATCH" -> Color(0xFF9AC8A0)
-        "GOOD MATCH" -> Color(0xFFFFD43B)
-        else -> Color(0xFFE89A8A)
-    }
+    val headerColor = when (title) { "PERFECT MATCH" -> Color(0xFF9AC8A0); "GOOD MATCH" -> Color(0xFFFFD43B); else -> Color(0xFFE89A8A) }
+    val cardColor   = when (title) { "PERFECT MATCH" -> Color(0xFFF0F8EE); "GOOD MATCH" -> Color(0xFFFFF8D8); else -> Color(0xFFFFEFEC) }
 
-    val cardColor = when (title) {
-        "PERFECT MATCH" -> Color(0xFFF0F8EE)
-        "GOOD MATCH" -> Color(0xFFFFF8D8)
-        else -> Color(0xFFFFEFEC)
-    }
-
-    if (plants.isNotEmpty()) {
-        item {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .shadow(2.dp, RoundedCornerShape(22.dp))
-                    .background(headerColor, RoundedCornerShape(18.dp))
-                    .padding(horizontal = 18.dp, vertical = 12.dp)
-            ) {
-                Text(
-                    text = title,
-                    color = Color(0xFF1F3D24),
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 2.sp
-                )
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = description,
-                color = Color(0xFF6A7566),
-                fontSize = 14.sp,
-                lineHeight = 19.sp
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
+    item {
+        Box(modifier = Modifier.fillMaxWidth().shadow(2.dp, RoundedCornerShape(18.dp)).background(headerColor, RoundedCornerShape(18.dp)).padding(horizontal = 18.dp, vertical = 12.dp)) {
+            Text(title, color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
         }
-
-        items(plants) { (plant, score) ->
-            RecommendationCard(
-                plant = plant,
-                score = score,
-                cardColor = cardColor
-            )
-        }
-
-        item {
-            Spacer(modifier = Modifier.height(15.dp))
-        }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(description, color = TextMuted, fontSize = 13.sp, lineHeight = 18.sp)
+        Spacer(modifier = Modifier.height(8.dp))
     }
+
+    items(plants) { (plant, score) ->
+        RecommendationCard(plant = plant, score = score, cardColor = cardColor)
+    }
+
+    item { Spacer(modifier = Modifier.height(12.dp)) }
 }
 
 @Composable
-fun RecommendationCard(
-    plant: CatalogPlant,
-    score: Int,
-    cardColor: Color
-) {
-    val badgeColor = when (score) {
-        3 -> Color(0xFF9AC8A0)
-        2 -> Color(0xFFFFD43B)
-        else -> Color(0xFFE89A8A)
-    }
-
+fun RecommendationCard(plant: CatalogPlant, score: Int, cardColor: Color) {
+    val badgeColor = when (score) { 3 -> Color(0xFF9AC8A0); 2 -> Color(0xFFFFD43B); else -> Color(0xFFE89A8A) }
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .shadow(2.dp, RoundedCornerShape(22.dp))
-            .background(cardColor, RoundedCornerShape(22.dp))
-            .padding(18.dp)
+        modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp)
+            .shadow(2.dp, RoundedCornerShape(18.dp))
+            .background(cardColor, RoundedCornerShape(18.dp))
+            .padding(16.dp)
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = plant.name,
-                modifier = Modifier.weight(1f),
-                color = Color(0xFF1F3D24),
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold
-            )
-
-            Box(
-                modifier = Modifier
-                    .background(badgeColor, RoundedCornerShape(50))
-                    .padding(horizontal = 12.dp, vertical = 6.dp)
-            ) {
-                Text(
-                    text = "$score/3",
-                    color = Color(0xFF1F3D24),
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold
-                )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(plant.name, modifier = Modifier.weight(1f), color = TextPrimary, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Box(modifier = Modifier.background(badgeColor, RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 5.dp)) {
+                Text("$score/3", color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Bold)
             }
         }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Text(
-            text = "Needs: ${plant.sunlight} sunlight • ${plant.humidity} humidity • ${plant.temperature} temperature",
-            color = Color(0xFF6A7566),
-            fontSize = 13.sp,
-            lineHeight = 18.sp
-        )
-    }
-}
-
-@Composable
-fun AssistantActionCard(
-    icon: ImageVector,
-    title: String,
-    description: String,
-    backgroundColor: Color,
-    onClick: () -> Unit
-) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onClick() },
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = backgroundColor
-        ),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = 2.dp
-        )
-    ) {
-        Row(
-            modifier = Modifier.padding(18.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = title,
-                tint = Color(0xFF1F3D24),
-                modifier = Modifier.size(42.dp)
-            )
-
-            Spacer(modifier = Modifier.width(18.dp))
-
-            Column {
-                Text(
-                    text = title,
-                    color = Color(0xFF1F3D24),
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Text(
-                    text = description,
-                    color = Color(0xFF4F5F4A),
-                    fontSize = 14.sp,
-                    lineHeight = 19.sp
-                )
-            }
-        }
+        Spacer(modifier = Modifier.height(8.dp))
+        Text("Needs: ${plant.sunlight} sunlight • ${plant.humidity} humidity • ${plant.temperature} temperature", color = TextMuted, fontSize = 12.sp, lineHeight = 17.sp)
     }
 }
